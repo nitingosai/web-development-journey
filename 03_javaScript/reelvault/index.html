@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReelVault</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-primary flex relative">
+    <dialog id="add-movie-modal" class="hide-modal flex">
+      <form action="#" id="modal-form" class="border radius-20 bg-surface p-lg">
+        <fieldset class="flex-column gap-lg">
+          <legend class="txt-md bold-lg txt-primary">Add a Movie</legend>
+          <div class="mt-lg border"></div>
+          <div>
+            <label for="movie-title" class="bold-sm txt-primary">
+              Movie title
+            </label>
+            <input
+              type="text"
+              name="movie-title"
+              minlength="2"
+              pattern="[A-Za-z0-9\s.,-:&?]+"
+              id="movie-title"
+              required
+              class="mt-sm border radius-10 bg-primary p-sm block txt-primary"
+              placeholder="e.g., The Grand Budapest Hotel"
+            />
+          </div>
+          <div class="flex gap-sm">
+            <div class="flex-1">
+              <label for="release-year" class="bold-sm txt-primary">
+                Release year
+              </label>
+              <input
+                type="number"
+                name="release-year"
+                min="1888"
+                max="2027"
+                id="release-year"
+                required
+                class="mt-sm border radius-10 bg-primary p-sm block txt-primary"
+                placeholder="2004"
+              />
+            </div>
+            <div class="flex-1">
+              <label for="select-rating" class="bold-sm txt-primary">
+                Your rating
+              </label>
+              <select
+                name="select-rating"
+                required
+                id="select-rating"
+                class="mt-sm border radius-10 bg-primary p-sm txt-primary block"
+              >
+                <option value="" disabled selected>Select rating</option>
+                <option value="5.0">5.0 — Masterpiece</option>
+                <option value="4.0">4.0 — Great</option>
+                <option value="3.0">3.0 — Average</option>
+                <option value="2">2.0 — Poor</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="flex gap-sm">
+              <h2 class="txt-norm bold-sm txt-primary">Genres</h2>
+              <p id="warn-msg-el" class="txt-sm txt-theme"></p>
+            </div>
+            <div id="add-genres" class="mt-sm">
+              <!-- GENRES HERE -->
+            </div>
+          </div>
+          <div>
+            <span class="bold-sm txt-primary">Collection status</span>
+            <div class="mt-sm flex gap-sm">
+              <label
+                for="add-to-watchlist"
+                class="opt-container flex gap-sm txt-sm txt-muted relative"
+              >
+                <input
+                  type="radio"
+                  name="select-status"
+                  required
+                  id="add-to-watchlist"
+                  value="watchlist"
+                />
+                <span class="chip border radius-10 bg-surface p-sm absulate">
+                  + Add to watchlist
+                </span>
+              </label>
+              <label
+                for="add-to-watched"
+                class="opt-container flex gap-sm txt-sm txt-muted relative"
+              >
+                <input
+                  type="radio"
+                  name="select-status"
+                  required
+                  id="add-to-watched"
+                  value="watched"
+                />
+                <span class="chip border radius-10 bg-surface p-sm absulate">
+                  ✓ Already watched
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="border"></div>
+          <div>
+            <button
+              type="button"
+              id="cancel-modal-btn"
+              class="border radius-10 bg-surface p-sm bold-sm txt-primary"
+            >
+              Cancel
+            </button>
+            <button
+              id="submit-movie-btn"
+              class="border radius-10 bg-theme p-sm bold-sm txt-dark"
+            >
+              Add to collection
+            </button>
+          </div>
+        </fieldset>
+      </form>
+    </dialog>
+    <aside class="menu p-sm stretch flex-column">
+      <span class="logo bold-sm txt-primary"
+        >REEL<span class="txt-theme">VAULT</span></span
+      >
+      <span class="txt-sm bold-sm txt-muted">LIBRARY</span>
+      <nav id="menu-nav" class="menu-nav flex-column mt-sm">
+        <a
+          href="#movie-sec"
+          id="all-movies-tab"
+          aria-current="location"
+          class="menu-tab radius-10 bold-sm txt-muted flex sb"
+        >
+          <span>All movies</span>
+        </a>
+        <a
+          href="#movie-sec"
+          id="watchlist-tab"
+          class="menu-tab radius-10 bold-sm txt-muted flex sb"
+        >
+          <span>Watchlist</span>
+        </a>
+        <a
+          href="#movie-sec"
+          id="watched-tab"
+          class="menu-tab radius-10 bold-sm txt-muted flex sb"
+        >
+          <span>Watched</span>
+        </a>
+      </nav>
+      <div class="filters flex-start flex-column gap-lg">
+        <div class="filter-header border-b flex sb">
+          <span class="bold-lg txt-primary">Filters</span>
+          <span class="bold-sm txt-theme">☷</span>
+        </div>
+        <div id="collection" class="flex-column gap-sm">
+          <span class="txt-sm bold-sm txt-muted">COLLECTION</span>
+          <label
+            for="all-movies"
+            class="opt-container mt-sm flex gap-sm txt-sm bold-sm txt-muted relative"
+            ><input
+              type="radio"
+              name="collection"
+              id="all-movies"
+              checked
+              value="all-movies"
+            />
+            <span class="radio border-s bg-primary"></span>All Movies</label
+          >
+          <label
+            for="watchlist"
+            class="opt-container flex gap-sm txt-sm bold-sm txt-muted relative"
+            ><input
+              type="radio"
+              name="collection"
+              id="watchlist"
+              value="watchlist"
+            />
+            <span class="radio border-s bg-primary"></span>Watchlist</label
+          >
+          <label
+            for="watched"
+            class="opt-container flex gap-sm txt-sm bold-sm txt-muted relative"
+            ><input
+              type="radio"
+              name="collection"
+              id="watched"
+              value="watched"
+            />
+            <span class="radio border-s bg-primary"></span>Watched</label
+          >
+        </div>
+        <div class="mt-sm flex-column gap-sm">
+          <span class="txt-sm bold-sm txt-muted">GENRES</span>
+          <div id="genres" class="mt-sm">
+            <!-- GENRES HERE -->
+          </div>
+        </div>
+      </div>
+      <div class="menu-footer p-sm flex-column">
+        <span class="mt-sm star-tag border-s radius-10 bg-dim txt-theme block"
+          >✴︎</span
+        >
+        <span class="mt-md bold-sm txt-primary">Your personal cinema</span>
+        <p class="mt-sm txt-sm txt-muted">
+          Keep the films you love in one place.
+        </p>
+        <span class="mt-lg project-version mt-md txt-sm txt-muted"
+          >FRONTEND PRACTICE PROJECT・v1.0</span
+        >
+      </div>
+    </aside>
+    <div class="flex-1 flex-start">
+      <header class="border-b p-lg flex sb">
+        <nav>
+          <ul class="txt-sm bold-sm flex gap-lg">
+            <li><a href="#" class="txt-muted">YOUR SPACE</a></li>
+            <li><a href="#movie-sec" class="txt-primary">COLLECTION</a></li>
+          </ul>
+        </nav>
+        <span class="border radius-20 p-sm txt-sm txt-muted">MY LIBRARY</span>
+      </header>
+
+      <main class="main-content p-lg flex-column gap-lg">
+        <section>
+          <span class="txt-sm bold-sm txt-theme">YOUR MOVIE UNIVERSE</span>
+          <div class="flex sb">
+            <h1 class="mt-sm txt-md bold-lg txt-primary">— The Collection</h1>
+            <button
+              id="add-movie-btn"
+              class="radius-10 bg-theme p-sm bold-sm txt-dark"
+            >
+              + Add a movie
+            </button>
+          </div>
+          <p class="mt-md txt-muted">
+            Every story has a place. Keep track of what you've watched and
+            what's next.
+          </p>
+          <div class="mt-lg flex gap-sm">
+            <article class="border-s radius-10 bg-dim p-sm flex-column flex-1">
+              <span class="txt-sm bold-sm txt-muted">TOTAL MOVIES</span>
+              <span
+                id="dash-total-movies"
+                class="mt-md txt-md bold-lg txt-primary"
+                >0</span
+              >
+              <span class="mt-sm txt-sm txt-muted">In your collection</span>
+            </article>
+            <article
+              class="border radius-10 bg-surface p-sm flex-column flex-1"
+            >
+              <span class="txt-sm bold-sm txt-muted">WATCHLIST</span>
+              <span id="dash-watchlist" class="mt-md txt-md bold-lg txt-primary"
+                >0</span
+              >
+              <span class="mt-sm txt-sm txt-muted"
+                >Waiting for movie night</span
+              >
+            </article>
+            <article
+              class="border radius-10 bg-surface p-sm flex-column flex-1"
+            >
+              <span class="txt-sm bold-sm txt-muted">WATCHED</span>
+              <span id="dash-watched" class="mt-md txt-md bold-lg txt-primary"
+                >0</span
+              >
+              <span class="mt-sm txt-sm txt-muted">Stories experienced</span>
+            </article>
+            <article
+              class="border radius-10 bg-surface p-sm flex-column flex-1"
+            >
+              <span class="txt-sm bold-sm txt-muted">AVG. RATING</span>
+              <span class="mt-md txt-muted"
+                ><span id="average-rating" class="txt-md bold-lg txt-primary"
+                  >0</span
+                >/5</span
+              >
+              <span class="mt-sm txt-sm txt-muted">Stories experienced</span>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <div class="flex gap-sm">
+            <input
+              type="text"
+              name="search-movies"
+              id="search-el"
+              class="search-movies border radius-10 bg-surface p-sm txt-primary"
+              placeholder="Search collection..."
+            />
+            <div
+              class="rating-list border radius-10 bg-surface p-sm flex-column gap-sm"
+            >
+              <select
+                name="rating-list"
+                id="rating-list"
+                class="bg-surface txt-primary"
+              >
+                <option value="" class="txt-sm txt-muted">Any rating</option>
+                <option value="2" class="txt-sm txt-muted">2+ stars</option>
+                <option value="3" class="txt-sm txt-muted">3+ stars</option>
+                <option value="4" class="txt-sm txt-muted">4+ stars</option>
+                <option value="5" class="txt-sm txt-muted">5+ stars</option>
+              </select>
+            </div>
+            <button
+              id="refresh-btn"
+              class="border radius-10 bg-surface p-sm txt-primary"
+            >
+              Clear filters
+            </button>
+          </div>
+          <div class="mt-md flex gap-lg">
+            <section id="movie-sec" class="flex-start">
+              <span class="txt-sm bold-sm txt-theme">CURATED BY YOU</span>
+              <h2 class="mt-sm txt-md bold-lg txt-primary">Your Movies</h2>
+              <div id="movie-container" class="mt-md">
+                <!-- MOVIE CARDS HERE -->
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer class="footer flex sb">
+        <span class="txt-sm bold-sm txt-theme">REELVAULT</span>
+        <p class="txt-sm txt-muted">YOUR STORIES. YOUR COLLECTION.</p>
+        <span class="txt-sm txt-muted">BUILT FOR MOVIE LOVERS</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
