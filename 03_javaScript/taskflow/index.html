@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Management</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <dialog id="modal-el" class="modal hide-modal flex">
+      <form action="#" id="create-task-form" class="form border">
+        <span class="supportive-txt">MAKE IT HAPPEN</span>
+        <fieldset>
+          <legend class="sec-heading mt-sm">Add a task</legend>
+          <div class="mt-lg">
+            <label for="task-name-input" class="txt-regular"
+              >Task title *</label
+            >
+            <input
+              type="text"
+              name="task-name"
+              pattern="[A-Za-zÀ-ÖØ-öø-ÿ\s'\-]{2,50}"
+              id="task-name-input"
+              required
+              class="input-el border"
+              placeholder="What needs to get done?"
+            />
+          </div>
+          <div class="mt-sm">
+            <div class="flex sb">
+              <label for="description-box" class="txt-regular"
+                >Description</label
+              >
+              <span class="txt-muted-sm">Optional</span>
+            </div>
+            <textarea
+              name="task-description"
+              maxlength="200"
+              id="description-box"
+              class="description-box input-el"
+              placeholder="Add a few details..."
+            ></textarea>
+          </div>
+          <div class="mt-sm">
+            <label for="set-priority-list" class="txt-regular"
+              >Priority *</label
+            >
+            <select
+              name="priority"
+              id="set-priority-list"
+              required
+              class="input-el"
+            >
+              <option value="Low">Low priority</option>
+              <option value="Medium">Medium priority</option>
+              <option value="High">High priority</option>
+            </select>
+          </div>
+          <div class="mt-lg flex gap">
+            <button
+              type="button"
+              id="cancel-modal-btn"
+              class="cta-btn btn-light"
+            >
+              Cancel
+            </button>
+            <button id="submit-task-btn" class="cta-btn btn-dark">
+              Add task
+            </button>
+          </div>
+        </fieldset>
+      </form>
+    </dialog>
+    <header class="header flex sb">
+      <i aria-label="logo" class="logo fa-sharp fa-solid fa-check"></i>
+      <span aria-label="logo-text" class="logo-text">taskflow</span>
+    </header>
+    <main>
+      <section>
+        <div class="mt-lg content">
+          <div class="flex sb">
+            <div>
+              <span class="supportive-txt">YOUR WORKSPACE</span>
+              <h1 class="mt-sm page-heading">My tasks.</h1>
+              <p class="txt-muted-lg">A little progress each day adds up.</p>
+            </div>
+            <button name="create-task-btn" class="cta-btn btn-dark flex gap">
+              <i class="fa-solid fa-plus"></i>
+              <span>Add new task</span>
+            </button>
+          </div>
+          <section>
+            <ul class="mt-lg flex gap">
+              <li class="dashboard-card border">
+                <div class="flex sb">
+                  <span class="txt-muted-lg bold">Total tasks</span>
+                  <i class="fa-solid fa-list-check total-tasks-icon tag"></i>
+                </div>
+                <span id="total-tasks-counter" class="mt-sm statistics">0</span>
+                <span class="mt-sm txt-muted-sm block">In your workspace</span>
+              </li>
+              <li class="dashboard-card border">
+                <div class="flex sb">
+                  <span class="txt-muted-lg bold">Completed</span>
+                  <i
+                    class="fa-solid fa-clipboard-check completed-tasks-icon tag"
+                  ></i>
+                </div>
+                <span id="completed-tasks-counter" class="mt-sm statistics"
+                  >0</span
+                >
+                <span class="mt-sm txt-muted-sm block">Tasks finished</span>
+              </li>
+              <li class="dashboard-card border">
+                <div class="flex sb">
+                  <span class="txt-muted-lg bold">Pending</span>
+                  <i class="fa-solid fa-clock pending-tasks-icon tag"></i>
+                </div>
+                <span id="pending-tasks-counter" class="mt-sm statistics"
+                  >0</span
+                >
+                <span class="mt-sm txt-muted-sm block">Still on your list</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section>
+        <div class="content">
+          <div class="flex sb">
+            <div>
+              <span class="supportive-txt">STAY ON TRACK</span>
+              <h2 class="mt-sm sec-heading">Your task list</h2>
+            </div>
+            <input
+              type="text"
+              name="search-task"
+              id="search-input"
+              class="search-input input-el border"
+              placeholder="Search tasks..."
+            />
+          </div>
+          <nav aria-label="Task filters" class="mt-sm flex sb">
+            <ul class="flex gap">
+              <li>
+                <button data-filter="all" class="tab tab-active">
+                  All tasks
+                </button>
+              </li>
+              <li>
+                <button data-filter="pending" class="tab">Pending</button>
+              </li>
+              <li>
+                <button data-filter="completed" class="tab">Completed</button>
+              </li>
+              <li>
+                <button data-filter="high" class="tab">High priority</button>
+              </li>
+            </ul>
+            <div>
+              <i class="fa-solid fa-arrow-down-wide-short sorting-icon"></i>
+              <select
+                name="sort-tasks"
+                data-sort="sort-tasks"
+                class="sort-tasks txt-muted-lg"
+              >
+                <option value="new" selected>Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="priority">Priority first</option>
+              </select>
+            </div>
+          </nav>
+          <div class="task-area border">
+            <ul id="container-el" class="container">
+              <!-- TASK CARDS WILL RENDER HERE -->
+            </ul>
+            <div id="empty-ui-el" class="empty-state-ui flex-column">
+              <!-- EMPTY UI INDICATOR HERE -->
+            </div>
+            <span class="txt-muted-sm mt-sm"
+              ><span id="task-counter-el">0</span> tasks shown</span
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer flex">
+      <span class="txt-muted-sm">Keep it simple. Keep moving. ✳</span>
+    </footer>
+  </body>
+  <script type="module" src=".\js\app.js"></script>
+</html>
