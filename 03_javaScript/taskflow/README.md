@@ -80,13 +80,13 @@ Taskflow/
 ├── styles.css
 │
 └── js/
-    ├── app.js
-    ├── data.js
-    └── ui.js
+├── app.js
+├── data.js
+└── ui.js
 
 ## 🔗 Live Demo
 
-View Live Demo: [YOUR_NETLIFY_LINK_HERE](https://taskflow-nitin.netlify.app/)
+View Live Demo: https://taskflow-nitin.netlify.app/
 
 ## 💡 What I Learned
 
